@@ -299,7 +299,6 @@ in
       enable = true;
       additionalModules = with pkgs.nginxModules; [
         develkit
-        rtmp
         set-misc
         vod
       ];
@@ -701,23 +700,6 @@ in
           gzip_types application/vnd.apple.mpegurl;
         '';
       };
-      appendConfig = ''
-        # frigate
-        rtmp {
-            server {
-                listen 1935;
-                chunk_size 4096;
-                allow publish 127.0.0.1;
-                deny publish all;
-                allow play all;
-                application live {
-                    live on;
-                    record off;
-                    meta copy;
-                }
-            }
-        }
-      '';
       appendHttpConfig = ''
         # frigate
         map $sent_http_content_type $should_not_cache {
