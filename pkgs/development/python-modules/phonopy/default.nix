@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "phonopy";
-  version = "4.7.2";
+  version = "4.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "phonopy";
     repo = "phonopy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3KbyMF/LLCuuNHy/rX6+eSmH4Vhbkoa2iAxHj8aDjPA=";
+    hash = "sha256-4ZiSppqi7eO5hkEIhoictblY+RudB/iFreGJIu/KT9M=";
   };
 
   postPatch = ''

@@ -6,7 +6,7 @@
 
   # build-system
   setuptools,
-
+  setuptools-scm,
   # dependencies
   numpy,
   scipy,
@@ -18,18 +18,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "symfc";
-  version = "1.7.1";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "symfc";
     repo = "symfc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bMG22yQszrAAh7qbQjIuaY3KjDXB95Y2OgkwKU+FW0E=";
+    hash = "sha256-ROjPa1cVXzXnpChLY86RSOnWfMlpc2ykO1BTWZBWel4=";
   };
 
   build-system = [
     setuptools
+    setuptools-scm
   ];
 
   dependencies = [
