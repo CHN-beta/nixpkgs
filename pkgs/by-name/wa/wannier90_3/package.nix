@@ -38,6 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/wannier-developers/wannier90/commit/8aef6edaa4f169d45b479dc5d5c5efb8b9385a49.patch";
       hash = "sha256-6ZfHd8CVTzfaj99AA3dsJJ/EOeCZmzACAM5pe2wBo8g=";
     })
+    # Relax final_spreads tolerance for testw90_example03 (3.0e-6 -> 1.0e-5)
+    # due to minor floating-point differences across BLAS/LAPACK and CPUs.
+    ./relax-example03-tolerance.patch
   ];
 
   # test cases are removed as error bounds of wannier90 are obviously to tight

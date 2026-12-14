@@ -1,0 +1,10 @@
+--- a/test-suite/tests/jobconfig
++++ b/test-suite/tests/jobconfig
+@@ -20,6 +20,7 @@
+ [testw90_example03]
+ program = WANNIER90_WOUT_OK
+ inputs_args = ('silicon.win', '')
+ output = silicon.wout
++tolerance = (1.0e-5, 1.0e-5, 'final_spreads')
+ 
+ # Silicon, 4 valence bands + 4 conduction bands; interpolated bandstructure, checking the labelinfo.dat file
