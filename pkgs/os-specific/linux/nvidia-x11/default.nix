@@ -45,6 +45,14 @@ rec {
     openSha256 = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
     settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
     persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
+    patchesOpen = [
+      # Fix DevMemoryTable corruption / btreeUnlink hang on DMA mapping insert failure
+      # https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1542
+      (fetchpatch {
+        url = "https://github.com/NVIDIA/open-gpu-kernel-modules/commit/4e49e2a954817b8a76e1a9cc866f260ea0f93351.patch";
+        hash = "sha256-5HeFfKCfeKMgEkTRVLTlBgV8tRmqcCgykJDeeyIU3xg=";
+      })
+    ];
   };
 
   new_feature = generic {
