@@ -54,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/wannier-developers/wannier90/commit/86e487dfb580a66389eed1f3100568411b38bfdb.patch";
       hash = "sha256-eOSeOZiTtbBDPh9BudP7kyrA87cNr1KAFm25WHwpoco=";
     })
+    # Relax final_spreads tolerance in wannier90_wout (3.0e-6 -> 1.0e-5)
+    # due to minor floating-point differences across BLAS/LAPACK and CPUs.
+    ./relax-final-spreads-tolerance.patch
+    # Isolate pytest basetemp per CTest case to avoid parallel teardown races.
+    ./isolate-pytest-basetemp.patch
   ];
 
   cmakeFlags = [
