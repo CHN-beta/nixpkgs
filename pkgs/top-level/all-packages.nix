@@ -1295,7 +1295,7 @@ with pkgs;
 
   fedora-backgrounds = recurseIntoAttrs (callPackage ../data/misc/fedora-backgrounds { });
 
-  coconut = with python312Packages; toPythonApplication coconut;
+  coconut = with python313Packages; toPythonApplication coconut;
 
   corsair = with python3Packages; toPythonApplication corsair-scan;
 
@@ -2039,7 +2039,7 @@ with pkgs;
 
   iperf = iperf3;
 
-  i-pi = with python3Packages; toPythonApplication i-pi;
+  i-pi = with python3Packages; toPythonApplication ipi;
 
   # ipscan is commonly known under the name angryipscanner
   angryipscanner = ipscan;
@@ -5770,6 +5770,7 @@ with pkgs;
 
   nss_latest = callPackage ../development/libraries/nss/latest.nix { };
   nss_esr = callPackage ../development/libraries/nss/esr.nix { };
+  nss_3_133 = callPackage ../development/libraries/nss/3_133.nix { };
   nss = nss_esr;
   nssTools = nss.tools;
 
@@ -8277,8 +8278,6 @@ with pkgs;
 
   puredata-with-plugins =
     plugins: callPackage ../by-name/pu/puredata/wrapper.nix { inherit plugins; };
-
-  qbittorrent-nox = qbittorrent.override { guiSupport = false; };
 
   qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
 
