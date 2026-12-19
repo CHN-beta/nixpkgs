@@ -16,10 +16,9 @@ buildPythonPackage {
   inherit (pkgs.openexr) version src;
   pyproject = true;
 
+  # pythonRelaxDeps does not work here, because the problematic dependencies are in build-system
   postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'requires = ["scikit-build-core==1.1.1", "pybind11==3.1.0", "build==1.6.1"]' \
-                     'requires = ["scikit-build-core", "pybind11", "build"]'
+    sed -i 's/==[^"]*"/"/g' pyproject.toml
   '';
 
   cmakeFlags = [
